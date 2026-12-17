@@ -48,7 +48,7 @@ export default function Home() {
             <a className="stars" href={GOOGLE_REVIEWS} target="_blank" rel="noreferrer">★★★★★ <b>5,0</b> <span>· 18 avis Google</span></a>
           </div>
           <div className="hero-card">
-            <div className="hero-mascot"><Mascot size={130} wave /></div>
+            <div className="hero-mascot"><Mascot size={96} wave /></div>
             <ZoneChecker />
           </div>
         </div>
