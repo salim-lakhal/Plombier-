@@ -4,6 +4,14 @@ import { GOOGLE_REVIEWS, PHONE, PHONE_TEL, services, towns } from "@/components/
 
 const promises = ["Chantier propre", "Devis clair avant travaux", "Prix fixé à l'avance", "Dépannage rapide", "Artisans du Périgord"];
 
+const faq = [
+  { q: "Le devis est vraiment gratuit ?", a: "Oui. On passe, on regarde, on vous donne un prix clair. Vous décidez ensuite, sans engagement." },
+  { q: "Vous pouvez venir quand ?", a: "Tapez votre code postal en haut de la page pour voir le prochain passage possible. Pour une urgence, appelez directement." },
+  { q: "Le prix peut changer ?", a: "Non. Le prix du devis est celui que vous payez. Si on découvre autre chose sur place, on vous demande votre accord avant." },
+  { q: "Vous reprenez les anciens équipements ?", a: "Oui, on démonte et on évacue l'ancien chauffe-eau, les robinets ou les sanitaires remplacés." },
+  { q: "Je peux fournir mon propre matériel ?", a: "Oui. Donnez-nous la référence avant la visite pour qu'on vérifie la compatibilité et qu'on chiffre la pose." },
+];
+
 const steps = [
   { t: "Vous nous appelez", d: "Ou vous envoyez un message. On répond vite, même pour une urgence." },
   { t: "Devis clair", d: "On vous donne le prix avant de commencer. Pas de surprise sur la facture." },
@@ -100,15 +108,39 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="sec blue-bg" id="devis">
+      <section className="sec" id="devis">
         <div className="wrap devis-in">
           <div>
-            <p className="kicker lime-t">Devis gratuit</p>
-            <h2 className="big light">Dites-nous tout.<br /><span className="hl">On vous rappelle.</span></h2>
-            <p className="lead">Ou appelez directement : <a className="phone" href={`tel:${PHONE_TEL}`}>{PHONE}</a></p>
-            <Mascot size={120} wave />
+            <p className="kicker">Devis gratuit</p>
+            <div className="sec-head">
+              <h2 className="big">Trois clics pour<br /><span className="hl blue-t">un devis gratuit.</span></h2>
+              <Mascot size={90} wave />
+            </div>
+            <p className="lead dark">Pas de long formulaire. Vous choisissez, on vous rappelle. Ou appelez directement le <a className="phone-d" href={`tel:${PHONE_TEL}`}>{PHONE}</a>.</p>
           </div>
           <QuoteForm />
+        </div>
+      </section>
+
+      <section className="sec faq">
+        <div className="wrap">
+          <p className="kicker">Réponses rapides</p>
+          <h2 className="big">Bonnes <span className="hl blue-t">questions.</span></h2>
+          <div className="qs">
+            {faq.map((q) => (
+              <details key={q.q}><summary>{q.q}<span aria-hidden="true">+</span></summary><p>{q.a}</p></details>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="final">
+        <div className="wrap final-in">
+          <Mascot size={150} wave />
+          <div className="final-logo"><Logo light /></div>
+          <h2 className="big light">Prêts quand<br /><span className="hl">vous l'êtes.</span></h2>
+          <a className="btn lime wide" href="#devis">Avoir mon devis gratuit</a>
+          <a className="btn white wide" href={`tel:${PHONE_TEL}`}>Appeler le {PHONE}</a>
         </div>
       </section>
 

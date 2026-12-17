@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useState } from "react";
 import { jobs, zones, PHONE_SMS, PHONE_TEL } from "./data";
 
 function nextVisit() {
@@ -26,6 +26,7 @@ export function ZoneChecker() {
       setRes({ ok: false, title: "Code postal à 5 chiffres", text: "Exemple : 24100 pour Bergerac." });
       return;
     }
+    window.dispatchEvent(new CustomEvent("cp-checked", { detail: v }));
     if (v.startsWith("24")) {
       const town = zones[v];
       setRes({
@@ -113,44 +114,90 @@ export function Estimator() {
   );
 }
 
-export function QuoteForm() {
-  const [f, setF] = useState({ nom: "", tel: "", ville: "", besoin: jobs[0].label, msg: "" });
-  const [opened, setOpened] = useState(false);
-  const body = useMemo(
-    () =>
-      `Bonjour Phil & Jo, demande de devis.\nNom : ${f.nom}\nTél : ${f.tel}\nCommune : ${f.ville}\nBesoin : ${f.besoin}\n${f.msg}`,
-    [f]
-  );
-  const set = (k: keyof typeof f) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) =>
-    setF({ ...f, [k]: e.target.value });
+const needs = ["Fuite d'eau", "Débouchage", "Chauffe-eau", "Chaudière / chauffage", "Robinetterie", "Salle de bain"];
+const whens = ["Dès que possible", "Ce mois-ci", "Dans les 3 mois", "Juste un prix"];
 
-  function submit(e: React.FormEvent) {
-    e.preventDefault();
-    setOpened(true);
+export function QuoteForm() {
+  const [step, setStep] = useState(0);
+  const [need, setNeed] = useState("");
+  const [when, setWhen] = useState("");
+  const [nom, setNom] = useState("");
+  const [tel, setTel] = useState("");
+  const [cp, setCp] = useState("");
+  const [sent, setSent] = useState(false);
+
+  useEffect(() => {
+    const on = (e: Event) => setCp((e as CustomEvent<string>).detail);
+    window.addEventListener("cp-checked", on);
+    return () => window.removeEventListener("cp-checked", on);
+  }, []);
+
+  const body = `Bonjour Phil & Jo, demande de devis gratuit.\nBesoin : ${need}\nQuand : ${when}\nNom : ${nom}\nTél : ${tel}\nCode postal : ${cp}`;
+
+  function send() {
+    setSent(true);
     window.location.href = `sms:${PHONE_SMS}?&body=${encodeURIComponent(body)}`;
   }
 
+  const titles = ["De quoi avez-vous besoin\u00a0?", "C'est pour quand\u00a0?", "Vos coordonnées", "Votre demande"];
+
   return (
-    <form className="quote" onSubmit={submit}>
-      <div className="grid2">
-        <label>Votre nom<input id="nom" required value={f.nom} onChange={set("nom")} autoComplete="name" /></label>
-        <label>Téléphone<input id="tel" required type="tel" value={f.tel} onChange={set("tel")} autoComplete="tel" /></label>
-        <label>Commune<input id="ville" required value={f.ville} onChange={set("ville")} placeholder="Bergerac" /></label>
-        <label>Besoin
-          <select id="besoin" value={f.besoin} onChange={set("besoin")}>
-            {jobs.map((j) => <option key={j.id}>{j.label}</option>)}
-            <option>Autre</option>
-          </select>
-        </label>
-      </div>
-      <label>Décrivez le problème<textarea id="msg" rows={4} value={f.msg} onChange={set("msg")} placeholder="Ex. : fuite sous l'évier depuis ce matin" /></label>
-      <button className="btn lime wide" type="submit">Envoyer ma demande par SMS</button>
-      {opened && (
-        <p className="note" role="status">
-          Votre application Messages s'ouvre avec la demande prête. Il ne reste qu'à appuyer sur Envoyer.
-          Sinon, appelez le <a href={`tel:${PHONE_TEL}`}>07 68 53 29 49</a>.
-        </p>
+    <div className="quote">
+      <div className="bar"><span style={{ width: `${((step + 1) / 4) * 100}%` }} /></div>
+      <h3>{titles[step]}</h3>
+
+      {step === 0 && (
+        <div className="tiles">
+          {needs.map((n) => (
+            <button key={n} type="button" className={need === n ? "tile on" : "tile"} onClick={() => { setNeed(n); setStep(1); }}>{n}</button>
+          ))}
+        </div>
       )}
-    </form>
+
+      {step === 1 && (
+        <div className="tiles">
+          {whens.map((w) => (
+            <button key={w} type="button" className={when === w ? "tile on" : "tile"} onClick={() => { setWhen(w); setStep(2); }}>{w}</button>
+          ))}
+        </div>
+      )}
+
+      {step === 2 && (
+        <form className="fields" onSubmit={(e) => { e.preventDefault(); setStep(3); }}>
+          <input id="q-nom" required placeholder="Votre nom" value={nom} onChange={(e) => setNom(e.target.value)} autoComplete="name" />
+          <input id="q-tel" required type="tel" placeholder="Téléphone" value={tel} onChange={(e) => setTel(e.target.value)} autoComplete="tel" />
+          <input id="q-cp" required inputMode="numeric" maxLength={5} placeholder="Code postal" value={cp} onChange={(e) => setCp(e.target.value.replace(/\D/g, ""))} />
+          <div className="q-nav">
+            <button type="button" className="back" onClick={() => setStep(1)} aria-label="Retour">←</button>
+            <button type="submit" className="btn blue grow">Voir ma demande</button>
+          </div>
+        </form>
+      )}
+
+      {step === 3 && (
+        <div className="fields">
+          <ul className="recap">
+            <li><span>Besoin</span>{need}</li>
+            <li><span>Quand</span>{when}</li>
+            <li><span>Contact</span>{nom} · {tel}</li>
+            <li><span>Code postal</span>{cp}</li>
+          </ul>
+          <div className="q-nav">
+            <button type="button" className="back" onClick={() => setStep(2)} aria-label="Retour">←</button>
+            <button type="button" className="btn blue grow" onClick={send}>Envoyer ma demande</button>
+          </div>
+          {sent && (
+            <p className="note" role="status">
+              Votre application Messages s'ouvre avec la demande prête : appuyez sur Envoyer.
+              Sinon, appelez le <a href={`tel:${PHONE_TEL}`}>{"07\u00a068\u00a053\u00a029\u00a049"}</a>.
+            </p>
+          )}
+        </div>
+      )}
+
+      {step > 0 && step < 2 && (
+        <button type="button" className="back" onClick={() => setStep(step - 1)} aria-label="Retour">←</button>
+      )}
+    </div>
   );
 }
