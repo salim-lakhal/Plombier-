@@ -4,6 +4,11 @@ import { GOOGLE_REVIEWS, PHONE, PHONE_TEL, services, towns } from "@/components/
 
 const promises = ["Chantier propre", "Devis clair avant travaux", "Prix fixé à l'avance", "Dépannage rapide", "Artisans du Périgord"];
 
+const reviews = [
+  { name: "Charlène A.", when: "Septembre 2026", text: "Merci à Philippe pour sa réactivité et sa gentillesse\u00a0! J'ai eu une fuite d'eau pour laquelle il est intervenu le soir même après mon appel le matin. Il a pris le temps de tout m'expliquer et de me conseiller." },
+  { name: "Michel F.", when: "Septembre 2026", text: "Appelé le lundi matin, il était présent le mardi pour le changement du mitigeur. Très professionnel et très réactif, travail réalisé dans les règles de l'art avec du matériel de qualité." },
+];
+
 const faq = [
   { q: "Le devis est vraiment gratuit ?", a: "Oui. On passe, on regarde, on vous donne un prix clair. Vous décidez ensuite, sans engagement." },
   { q: "Vous pouvez venir quand ?", a: "Tapez votre code postal en haut de la page pour voir le prochain passage possible. Pour une urgence, appelez directement." },
@@ -40,7 +45,7 @@ export default function Home() {
             <p className="kicker lime-t">Plombier chauffagiste · Dordogne</p>
             <h1>Fuite ? Panne ?<br /><span className="hl">On arrive.</span></h1>
             <p className="lead">Fuites, canalisations bouchées, chauffe-eau et chaudières. Prix annoncé avant travaux, équipe soignée, à l'heure.</p>
-            <a className="stars" href={GOOGLE_REVIEWS} target="_blank" rel="noreferrer">★★★★★ <span>Voir nos avis Google</span></a>
+            <a className="stars" href={GOOGLE_REVIEWS} target="_blank" rel="noreferrer">★★★★★ <b>5,0</b> <span>· 18 avis Google</span></a>
           </div>
           <div className="hero-card">
             <div className="hero-mascot"><Mascot size={130} wave /></div>
@@ -97,6 +102,25 @@ export default function Home() {
               <li key={s.t}><span className="num">{i + 1}</span><div><h3>{s.t}</h3><p>{s.d}</p></div></li>
             ))}
           </ol>
+        </div>
+      </section>
+
+      <section className="sec avis">
+        <div className="wrap">
+          <p className="kicker">Avis Google</p>
+          <div className="sec-head">
+            <h2 className="big">Nos clients<br /><span className="hl blue-t">en parlent.</span></h2>
+            <a className="note-badge" href={GOOGLE_REVIEWS} target="_blank" rel="noreferrer"><b>5,0</b><span>★★★★★</span><small>18 avis</small></a>
+          </div>
+          <div className="reviews">
+            {reviews.map((r) => (
+              <figure key={r.name} className="review">
+                <div className="r-stars">★★★★★</div>
+                <blockquote>« {r.text} »</blockquote>
+                <figcaption><span className="avatar">{r.name[0]}</span><span><b>{r.name}</b><small>{r.when} · Google</small></span></figcaption>
+              </figure>
+            ))}
+          </div>
         </div>
       </section>
 

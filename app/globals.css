@@ -163,3 +163,20 @@ input[type=range] { accent-color: var(--lime); background: transparent; border: 
 .final-in { display: grid; justify-items: center; gap: 16px; max-width: 520px; }
 .final-logo .logo-word { font-size: 40px; }
 .final-logo svg { width: 52px; height: 52px; }
+
+/* avis */
+.stars b { font-family: var(--display); font-style: italic; margin-left: 4px; }
+.avis { padding-top: 0; }
+.note-badge { flex: none; display: grid; justify-items: center; background: var(--lime); border: 2.5px solid var(--line); border-radius: 18px; padding: 8px 14px; box-shadow: 0 5px 0 var(--line); color: var(--ink); text-decoration: none; transform: rotate(3deg); }
+.note-badge b { font-family: var(--display); font-style: italic; font-size: 30px; line-height: 1; }
+.note-badge span { color: #f5a400; font-size: 13px; letter-spacing: 1px; }
+.note-badge small { font-weight: 700; font-size: 12px; }
+.reviews { display: grid; gap: 14px; margin-top: 22px; }
+@media (min-width: 760px) { .reviews { grid-template-columns: 1fr 1fr; } }
+.review { margin: 0; background: #fff; border: 2.5px solid var(--line); border-radius: 20px; padding: 18px; box-shadow: 0 6px 0 var(--line); display: grid; gap: 12px; }
+.r-stars { color: #f5a400; letter-spacing: 2px; }
+.review blockquote { margin: 0; font-size: 16px; line-height: 1.5; color: var(--ink); }
+.review figcaption { display: flex; align-items: center; gap: 10px; }
+.review figcaption span:last-child { display: grid; }
+.review small { color: #5b6290; font-size: 13px; }
+.avatar { width: 38px; height: 38px; border-radius: 50%; background: var(--blue); color: #fff; display: grid; place-items: center; font-weight: 800; }
