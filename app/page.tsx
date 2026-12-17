@@ -30,7 +30,7 @@ export default function Home() {
         <div className="wrap hero-in">
           <div className="hero-copy">
             <p className="kicker lime-t">Plombier chauffagiste · Dordogne</p>
-            <h1>Fuite ? Panne ?<br /><span className="hl">On arrive.</span></h1>
+            <h1>Fuite ? Panne ?<br /><span className="hl">On arrive.</span></h1>
             <p className="lead">Fuites, canalisations bouchées, chauffe-eau et chaudières. Prix annoncé avant travaux, équipe soignée, à l'heure.</p>
             <a className="stars" href={GOOGLE_REVIEWS} target="_blank" rel="noreferrer">★★★★★ <span>Voir nos avis Google</span></a>
           </div>
@@ -105,7 +105,7 @@ export default function Home() {
           <div>
             <p className="kicker lime-t">Devis gratuit</p>
             <h2 className="big light">Dites-nous tout.<br /><span className="hl">On vous rappelle.</span></h2>
-            <p className="lead">Ou appelez directement : <a className="phone" href={`tel:${PHONE_TEL}`}>{PHONE}</a></p>
+            <p className="lead">Ou appelez directement : <a className="phone" href={`tel:${PHONE_TEL}`}>{PHONE}</a></p>
             <Mascot size={120} wave />
           </div>
           <QuoteForm />

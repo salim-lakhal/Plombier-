@@ -10,7 +10,7 @@
 }
 * { box-sizing: border-box; min-width: 0; }
 html { scroll-behavior: smooth; scroll-padding-top: 76px; }
-body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.55 var(--body); overflow-x: clip; padding-bottom: 76px; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.55 var(--body); overflow-x: clip; padding-bottom: calc(92px + env(safe-area-inset-bottom)); }
 a { color: inherit; }
 h1, h2, h3 { font-family: var(--disp); font-style: italic; font-weight: 900; letter-spacing: -0.02em; margin: 0; }
 .wrap { max-width: 1180px; margin: 0 auto; padding: 0 18px; }
@@ -50,10 +50,10 @@ h1, h2, h3 { font-family: var(--disp); font-style: italic; font-weight: 900; let
 .hero h1 { font-size: clamp(44px, 9vw, 86px); line-height: .98; }
 .stars { display: inline-flex; gap: 10px; align-items: center; margin-top: 22px; color: var(--lime); text-decoration: none; font-size: 18px; }
 .stars span { color: #fff; font-size: 15px; text-decoration: underline; }
-.hero-card { position: relative; padding-top: 70px; }
-.hero-mascot { position: absolute; right: 8px; top: -20px; z-index: 2; }
+.hero-card { position: relative; padding-top: 132px; }
+.hero-mascot { position: absolute; right: 12px; top: -12px; z-index: 2; pointer-events: none; }
 .checker { background: #fff; color: var(--ink); border: 2.5px solid var(--line); border-radius: 22px; padding: 22px; box-shadow: 0 8px 0 var(--line); display: grid; gap: 12px; }
-.checker h2 { font-size: 26px; }
+.checker h2 { font-size: clamp(22px, 6vw, 26px); line-height: 1.1; }
 .checker-row { display: flex; gap: 10px; }
 .checker-row input { flex: 1; }
 input, select, textarea { font: 500 16px var(--body); color: var(--ink); background: #f6f7ff; border: 2.5px solid var(--line); border-radius: 12px; min-height: 48px; padding: 10px 14px; width: 100%; }

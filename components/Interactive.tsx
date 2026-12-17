@@ -23,14 +23,14 @@ export function ZoneChecker() {
     e.preventDefault();
     const v = cp.trim();
     if (!/^\d{5}$/.test(v)) {
-      setRes({ ok: false, title: "Code postal à 5 chiffres", text: "Exemple : 24100 pour Bergerac." });
+      setRes({ ok: false, title: "Code postal à 5 chiffres", text: "Exemple : 24100 pour Bergerac." });
       return;
     }
     if (v.startsWith("24")) {
       const town = zones[v];
       setRes({
         ok: true,
-        title: `Oui ! On intervient ${town ? "à " + town : "au " + v}.`,
+        title: `Oui ! On intervient ${town ? "à " + town : "au " + v}.`,
         text: `Passage possible dès ${nextVisit()}. Comptez environ 20 minutes pour le diagnostic.`,
       });
     } else if (near.includes(v.slice(0, 2))) {
@@ -42,7 +42,7 @@ export function ZoneChecker() {
 
   return (
     <div className="checker">
-      <h2>On intervient chez vous ?</h2>
+      <h2>On intervient chez vous ?</h2>
       <p className="muted">Tapez votre code postal. Ça prend deux secondes.</p>
       <form onSubmit={check} className="checker-row">
         <input
@@ -143,7 +143,7 @@ export function QuoteForm() {
           </select>
         </label>
       </div>
-      <label>Décrivez le problème<textarea id="msg" rows={4} value={f.msg} onChange={set("msg")} placeholder="Ex. : fuite sous l'évier depuis ce matin" /></label>
+      <label>Décrivez le problème<textarea id="msg" rows={4} value={f.msg} onChange={set("msg")} placeholder="Ex. : fuite sous l'évier depuis ce matin" /></label>
       <button className="btn lime wide" type="submit">Envoyer ma demande par SMS</button>
       {opened && (
         <p className="note" role="status">

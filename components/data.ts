@@ -6,7 +6,7 @@ export const GOOGLE_REVIEWS =
 
 export const services = [
   { tag: "Urgence", title: "Fuite d'eau", text: "Recherche et réparation de fuite, sous évier, WC, canalisation ou mur.", from: 90, icon: "drop" },
-  { tag: "Ça s'écoule", title: "Débouchage", text: "Évier, douche, WC ou évacuation extérieure bouchés : on remet tout à flot.", from: 120, icon: "pipe" },
+  { tag: "Ça s'écoule", title: "Débouchage", text: "Évier, douche, WC ou évacuation extérieure bouchés : on remet tout à flot.", from: 120, icon: "pipe" },
   { tag: "Eau chaude", title: "Chauffe-eau", text: "Panne, entartrage ou remplacement de ballon électrique ou thermodynamique.", from: 180, icon: "tank" },
   { tag: "Bien au chaud", title: "Chaudière & chauffage", text: "Entretien annuel, dépannage, purge et équilibrage des radiateurs.", from: 110, icon: "flame" },
   { tag: "Neuf", title: "Robinetterie", text: "Pose ou remplacement de mitigeurs, robinets, chasses d'eau.", from: 85, icon: "tap" },
