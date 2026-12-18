@@ -22,7 +22,7 @@ export function Mascot({ size = 150, wave = false }: { size?: number; wave?: boo
   );
 }
 
-export function Logo({ light = false }: { light?: boolean }) {
+export function Logo({ light = false, name = "" }: { light?: boolean; name?: string }) {
   const ink = light ? "#fff" : "#0b1033";
   return (
     <span className="logo" style={{ color: ink }}>
@@ -31,7 +31,7 @@ export function Logo({ light = false }: { light?: boolean }) {
         <path d="M20 8 C26 16 30 21 30 26 A10 10 0 0 1 10 26 C10 21 14 16 20 8Z" fill="#1f2ce6" stroke="#0b1033" strokeWidth="2.5" />
         <path d="M15 27 Q20 32 25 27" fill="none" stroke="#fff" strokeWidth="2.5" strokeLinecap="round" />
       </svg>
-      <span className="logo-word">Votre<em>Logo</em></span>
+      {name ? <span className={name.length > 14 ? "logo-word long" : "logo-word"}>{name}</span> : <span className="logo-word">Votre<em>Logo</em></span>}
     </span>
   );
 }

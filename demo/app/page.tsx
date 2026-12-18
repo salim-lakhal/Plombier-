@@ -1,6 +1,9 @@
+"use client";
+
 import { Logo, Mascot, ServiceArt } from "@/components/Art";
 import { Estimator, QuoteForm, ZoneChecker } from "@/components/Interactive";
-import { PHONE, PHONE_TEL, services } from "@/components/data";
+import { services } from "@/components/data";
+import { useBrand } from "@/components/brand";
 
 const promises = ["Chantier propre", "Devis clair avant travaux", "Prix fixé à l'avance", "Dépannage rapide", "Artisans de chez vous"];
 
@@ -20,25 +23,27 @@ const steps = [
 ];
 
 export default function Home() {
+  const b = useBrand();
+  const nom = b.nom || "Votre entreprise";
   return (
     <>
-      <div className="demo-ribbon">Exemple de site · votre nom, vos photos et vos avis ici · <a href="https://haakyl.com">haakyl.com</a></div>
+      <div className="demo-ribbon">{b.nom ? <>Maquette préparée pour {b.nom} · vos photos et vos avis ici · </> : <>Exemple de site · votre nom, vos photos et vos avis ici · </>}<a href="https://haakyl.com">haakyl.com</a></div>
       <header className="top">
         <div className="wrap top-in">
-          <Logo light />
+          <Logo light name={b.nom} />
           <nav>
             <a href="#services">Services</a>
             <a href="#prix">Tarifs</a>
             
           </nav>
-          <a className="btn lime sm" href={`tel:${PHONE_TEL}`}>Appeler</a>
+          <a className="btn lime sm" href={`tel:${b.tel}`}>Appeler</a>
         </div>
       </header>
 
       <section className="hero">
         <div className="wrap hero-in">
           <div className="hero-copy">
-            <p className="kicker lime-t">Plombier chauffagiste</p>
+            <p className="kicker lime-t">Plombier chauffagiste{b.ville ? " · " + b.ville : ""}</p>
             <h1>Fuite ? Panne ?<br /><span className="hl">On arrive.</span></h1>
             <p className="lead">Fuites, canalisations bouchées, chauffe-eau et chaudières. Prix annoncé avant travaux, équipe soignée, à l'heure.</p>
             <p className="stars">✓ Devis gratuit <span>· intervention rapide</span></p>
@@ -109,7 +114,7 @@ export default function Home() {
               <h2 className="big">Trois clics pour<br /><span className="hl blue-t">un devis gratuit.</span></h2>
               <Mascot size={90} wave />
             </div>
-            <p className="lead dark">Pas de long formulaire. Vous choisissez, on vous rappelle. Ou appelez directement le <a className="phone-d" href={`tel:${PHONE_TEL}`}>{PHONE}</a>.</p>
+            <p className="lead dark">Pas de long formulaire. Vous choisissez, on vous rappelle. Ou appelez directement le <a className="phone-d" href={`tel:${b.tel}`}>{b.phone}</a>.</p>
           </div>
           <QuoteForm />
         </div>
@@ -130,24 +135,24 @@ export default function Home() {
       <section className="final">
         <div className="wrap final-in">
           <Mascot size={150} wave />
-          <div className="final-logo"><Logo light /></div>
+          <div className="final-logo"><Logo light name={b.nom} /></div>
           <h2 className="big light">Prêts quand<br /><span className="hl">vous l'êtes.</span></h2>
           <a className="btn lime wide" href="#devis">Avoir mon devis gratuit</a>
-          <a className="btn white wide" href={`tel:${PHONE_TEL}`}>Appeler le {PHONE}</a>
+          <a className="btn white wide" href={`tel:${b.tel}`}>Appeler le {b.phone}</a>
         </div>
       </section>
 
       <footer className="foot">
         <div className="wrap foot-in">
-          <Logo light />
-          <p>Plomberie · Chauffage · Salle de bain<br />Votre ville et alentours</p>
-          <p><a href={`tel:${PHONE_TEL}`}>{PHONE}</a></p>
-          <small>Tarifs indicatifs TTC, à confirmer par devis. © {new Date().getFullYear()} Votre entreprise · Exemple de site réalisé par haakyl.com</small>
+          <Logo light name={b.nom} />
+          <p>Plomberie · Chauffage · Salle de bain<br />{b.ville ? b.ville + " et alentours" : "Votre ville et alentours"}</p>
+          <p><a href={`tel:${b.tel}`}>{b.phone}</a></p>
+          <small>Tarifs indicatifs TTC, à confirmer par devis. © {new Date().getFullYear()} {nom} · Exemple de site réalisé par haakyl.com</small>
         </div>
       </footer>
 
       <div className="dock">
-        <a className="btn white" href={`tel:${PHONE_TEL}`}>Appeler</a>
+        <a className="btn white" href={`tel:${b.tel}`}>Appeler</a>
         <a className="btn lime" href="#devis">Devis gratuit</a>
       </div>
     </>

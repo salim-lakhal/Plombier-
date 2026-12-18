@@ -191,3 +191,4 @@ input[type=range] { accent-color: var(--lime); background: transparent; border: 
 /* bandeau démo */
 .demo-ribbon { background: var(--ink); color: #fff; font: 600 12px var(--body); text-align: center; padding: 7px 12px; }
 .demo-ribbon a { color: var(--lime); }
+.logo-word.long { font-size: 17px; line-height: 1.05; max-width: 52vw; }

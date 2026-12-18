@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { jobs, PHONE, PHONE_SMS, PHONE_TEL } from "./data";
+import { jobs } from "./data";
+import { useBrand } from "./brand";
 
 function nextVisit() {
   const d = new Date();
@@ -113,6 +114,7 @@ const needs = ["Fuite d'eau", "Débouchage", "Chauffe-eau", "Chaudière / chauff
 const whens = ["Dès que possible", "Ce mois-ci", "Dans les 3 mois", "Juste un prix"];
 
 export function QuoteForm() {
+  const b = useBrand();
   const [step, setStep] = useState(0);
   const [need, setNeed] = useState("");
   const [when, setWhen] = useState("");
@@ -127,11 +129,11 @@ export function QuoteForm() {
     return () => window.removeEventListener("cp-checked", on);
   }, []);
 
-  const body = `Bonjour, demande de devis gratuit.\nBesoin : ${need}\nQuand : ${when}\nNom : ${nom}\nTél : ${tel}\nCode postal : ${cp}`;
+  const body = `Bonjour${b.nom ? " " + b.nom : ""}, demande de devis gratuit.\nBesoin : ${need}\nQuand : ${when}\nNom : ${nom}\nTél : ${tel}\nCode postal : ${cp}`;
 
   function send() {
     setSent(true);
-    window.location.href = `sms:${PHONE_SMS}?&body=${encodeURIComponent(body)}`;
+    window.location.href = `sms:${b.sms}?&body=${encodeURIComponent(body)}`;
   }
 
   const titles = ["De quoi avez-vous besoin\u00a0?", "C'est pour quand\u00a0?", "Vos coordonnées", "Votre demande"];
@@ -184,7 +186,7 @@ export function QuoteForm() {
           {sent && (
             <p className="note" role="status">
               Votre application Messages s'ouvre avec la demande prête : appuyez sur Envoyer.
-              Sinon, appelez le <a href={`tel:${PHONE_TEL}`}>{PHONE}</a>.
+              Sinon, appelez le <a href={`tel:${b.tel}`}>{b.phone}</a>.
             </p>
           )}
         </div>
